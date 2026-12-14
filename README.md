@@ -6,6 +6,7 @@ Indoor crafts, games, science, building, kitchen, active and brain activities fo
 
 - Filter by age, level, time, players, mess and adult help
 - Tick the supplies you have to see what you can make right now
+- Picture guides (folds, layouts, setups) drawn from `diagrams*.js`
 - Step-by-step checklists, safety notes, easier and harder variations
 - Build a plan with a combined, printable item list
 - Game tools: idea generator, timer, dice, scoreboard

@@ -56,7 +56,19 @@ fieldset label { display:flex; gap:.5rem; align-items:center; }
 #diceOut { font-size:4rem; }
 #playerForm { display:flex; gap:.4rem; }
 #playerForm input { flex:1; min-width:0; }
-.diagram { max-width:260px; margin:0 auto; }
+.panels { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.6rem; counter-reset:panel; }
+.panels li { counter-increment:panel; border:1px solid var(--line); border-radius:12px; padding:.5rem; text-align:center; font-size:.85rem; break-inside:avoid; }
+.panels li span { display:block; }
+.panels li span::before { content:counter(panel) ". "; font-weight:700; }
+.panels svg { width:100%; max-width:220px; fill:none; stroke:var(--ink); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.panels text { fill:var(--ink); stroke:none; font-size:9px; font-weight:700; text-anchor:middle; paint-order:stroke; }
+.panels .fold { stroke-dasharray:4 3; }
+.panels .arrow { stroke:#ffd166; stroke-width:2.2; }
+.panels .s-y { stroke:#d9a514; stroke-width:2.5; } .panels .s-r { stroke:#ff6b72; stroke-width:2.5; } .panels .s-b { stroke:#4ea3f5; stroke-width:2.5; }
+.panels .s-g { stroke:#46c886; stroke-width:2.5; } .panels .s-p { stroke:#f08cb4; stroke-width:2.5; } .panels .s-n { stroke:#c08f5c; stroke-width:2.5; }
+.panels .s-s { stroke:#9995b5; } .panels .s-w { stroke-width:2.5; } .panels .s-k { stroke-width:3; } .panels .s-o { stroke:#dd7a25; stroke-width:2.5; }
+.c-y { fill:#d9a514; } .c-r { fill:#d9484f; } .c-b { fill:#2f7fd1; } .c-g { fill:#2f9e63; } .c-p { fill:#d9709c; }
+.c-o { fill:#dd7a25; } .c-w { fill:#5d597f; } .c-n { fill:#8a6440; } .c-s { fill:#7d7a93; } .c-k { fill:#08070f; }
 .empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:2rem; }
 footer { text-align:center; color:var(--muted); font-size:.85rem; padding:2rem 1rem; }
 @media print {
@@ -64,5 +76,8 @@ footer { text-align:center; color:var(--muted); font-size:.85rem; padding:2rem 1
   :root { color-scheme:light; --ink:#000; --muted:#444; --bg:#fff; --card:#fff; --line:#ccc; --warn:#fff; }
   .badges .warn, .safety { color:#000; border:1px solid #000; }
   body:has(dialog[open]) main { display:none; }
+  .panels .arrow { stroke:#000; }
+  .panels svg { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .c-w { fill:#eee; }
   dialog[open] { position:static; width:100%; max-width:none; max-height:none; overflow:visible; padding:0; }
 }

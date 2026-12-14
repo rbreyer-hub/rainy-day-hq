@@ -56,7 +56,7 @@
         <span class="tag">${t.label}${state.done.has(x.id) ? " · ✅ Done" : ""}</span>
         <strong>${esc(x.name)}</strong>
         <span class="blurb">${esc(x.blurb)}</span>
-        <span class="meta">Ages ${x.age[0]}–${x.age[1]} · ${"⭐".repeat(x.level)} · ${x.time} min · 👥 ${players(x)}</span>
+        <span class="meta">${DIAGRAMS[x.id] ? "🖼️ Picture guide · " : ""}Ages ${x.age[0]}–${x.age[1]} · ${"⭐".repeat(x.level)} · ${x.time} min · 👥 ${players(x)}</span>
         <span class="have ${miss ? "" : "ready"}">${miss ? `Need ${miss} of ${x.items.length} items` : "✔ You have everything!"}</span>
       </button>
     </article>`;
@@ -87,7 +87,7 @@
       ${x.safety ? `<p class="safety">⚠️ ${esc(x.safety)}</p>` : ""}
       <h3>You'll need <small>(tick what you have)</small></h3>
       <ul class="checks">${x.items.map(i => `<li><label><input type="checkbox" data-have="${i.item}" ${state.have.has(i.item) ? "checked" : ""}> ${i.item}${i.amount ? ` <small>(${esc(i.amount)})</small>` : ""}</label></li>`).join("")}</ul>
-      ${x.diagram ? `<div class="diagram">${x.diagram}</div>` : ""}
+      ${drawDiagram(x.id)}
       <h3>Steps <small id="progress">${ticked.size}/${x.steps.length}</small></h3>
       <progress max="${x.steps.length}" value="${ticked.size}"></progress>
       <ol class="checks">${x.steps.map((s, n) => `<li><label><input type="checkbox" data-step="${n}" ${ticked.has(n) ? "checked" : ""}> <span>${esc(s)}</span></label></li>`).join("")}</ol>

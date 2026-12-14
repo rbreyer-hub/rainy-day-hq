@@ -39,7 +39,7 @@ const ACTIVITIES = [
   a("origami-zoo", "Origami Zoo", "🦊", "craft", [8,14], 2, 45, [1,6], 1, false,
     ["paper:6+ sheets","markers","scissors"],
     "Fold a dog, a fox and a cat from squares of paper.",
-    ["Make a square: fold one corner of the paper down to the opposite side and cut off the extra strip.","Dog: fold into a triangle, then fold the two top corners down as ears.","Fox: fold into a triangle, fold in half again, open, then fold both side points up as ears. Flip it over.","Cat: fold into a triangle with the long edge on top, fold both side corners up as ears, then flip it over.","Draw faces and whiskers.","Make a zoo sign for each animal."],
+    ["Make a square: fold one corner of the paper down to the opposite side and cut off the extra strip.","Dog: fold into a triangle, then fold the two top corners down as ears.","Fox: fold into a triangle with the long edge at the bottom, fold the top point down to that edge, then fold both side points up as ears. Flip it over.","Cat: fold into a triangle with the long edge on top, fold both side corners up as ears, then flip it over.","Draw faces and whiskers.","Make a zoo sign for each animal."],
     "Stick with the dog and fox.", "Invent a brand new animal and write fold-by-fold instructions for a friend."),
   a("friendship-bracelets", "Friendship Bracelets", "📿", "craft", [8,14], 2, 45, [1,8], 1, false,
     ["yarn:3 colors, arm-length each","scissors","tape","ruler"],
@@ -231,7 +231,7 @@ const ACTIVITIES = [
   a("tangram", "DIY Tangram Puzzles", "🔺", "puzzle", [7,13], 2, 35, [1,4], 1, false,
     ["cardstock:1 square","ruler","pencils","scissors","markers"],
     "Cut a square into 7 pieces and make hundreds of shapes.",
-    ["Draw a 4x4 grid on a square of cardstock.","Copy every line from the cutting guide above onto your grid.","Cut along the lines to get 7 pieces, then color them.","Make a cat, a boat, a runner.","Trace outlines for others to solve."],
+    ["Draw a 4x4 grid on a square of cardstock.","Copy every line from the picture guide onto your grid.","Cut along the lines to get 7 pieces, then color them.","Make a cat, a boat, a runner.","Trace outlines for others to solve."],
     "Free-build any picture.", "Make all 26 letters or design your own puzzle book."),
   a("maze-maker", "Maze Makers", "🌀", "puzzle", [7,14], 1, 30, [1,8], 1, false,
     ["paper:graph or plain","pencils","markers","ruler"],
@@ -249,12 +249,6 @@ const ACTIVITIES = [
     ["Draw a cross-shaped cube net with 6 squares of 5 cm.","Draw a picture on each face.","Make 3 cubes: characters, places, problems.","Cut, fold and tape.","Roll all three and tell a 1-minute story.","Pass it on: each player adds a sentence."],
     "One die, one-sentence stories.", "Write the best story down and illustrate it.")
 ];
-
-// Optional picture shown above the steps.
-ACTIVITIES.find(x => x.id === "tangram").diagram = `<svg viewBox="-4 -4 168 168" role="img" aria-label="Tangram cutting guide on a 4 by 4 grid">
-  <path d="M40 0V160M80 0V160M120 0V160M0 40H160M0 80H160M0 120H160" stroke="#55517a" fill="none"/>
-  <path d="M0 0H160V160H0Z M0 0L160 160 M80 80L0 160 M80 0L160 80 M80 80L120 40 M40 40L80 0 M120 40V120" stroke="#a99cff" stroke-width="3" fill="none"/>
-</svg>`;
 
 const PROMPTS = {
   "Charades": ["elephant","brushing teeth","astronaut","making a pizza","penguin","playing drums","swimming","robot","walking a dog","magician","frog","surfing","chef","sleepy cat","riding a horse","taking a selfie","kangaroo","building a snowman","superhero","opening a present"],
