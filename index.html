@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121120">
+  <meta name="color-scheme" content="dark">
+  <title>Rainy Day HQ: indoor crafts, games and activities for ages 6-14</title>
+  <meta name="description" content="Indoor crafts, games, science and building projects for kids ages 6-14, with supply lists and step-by-step instructions.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌧️</text></svg>">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <header>
+    <h1>🌧️ Rainy Day HQ</h1>
+    <p>Indoor crafts, games and adventures for ages 6–14</p>
+    <p id="stats" class="stats"></p>
+  </header>
+
+  <nav id="tabs" aria-label="Sections">
+    <button data-tab="explore">🔍 Explore</button>
+    <button data-tab="supplies">🧺 My Supplies</button>
+    <button data-tab="plan">📋 My Plan <span id="planCount"></span></button>
+    <button data-tab="tools">🎲 Game Tools</button>
+  </nav>
+
+  <main>
+    <section id="explore">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search activities or supplies…" aria-label="Search">
+        <label>Age <select id="fAge"></select></label>
+        <label>Level <select id="fLevel">
+          <option value="">Any</option><option value="1">⭐ Easy</option><option value="2">⭐⭐ Medium</option><option value="3">⭐⭐⭐ Challenge</option>
+        </select></label>
+        <label>Time <select id="fTime">
+          <option value="">Any</option><option value="20">20 min or less</option><option value="30">30 min or less</option><option value="45">45 min or less</option><option value="60">1 hour or less</option>
+        </select></label>
+        <label>Players <select id="fPlayers">
+          <option value="">Any</option><option value="1">Just me</option><option value="2">2</option><option value="4">4</option><option value="6">6+</option>
+        </select></label>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="fCanMake"> Only what I can make now</label>
+        <label><input type="checkbox" id="fTidy"> Low mess</label>
+        <label><input type="checkbox" id="fSolo"> No adult needed</label>
+        <label><input type="checkbox" id="fFav"> Favorites</label>
+      </div>
+      <div id="typeChips" class="chips"></div>
+      <div class="bar">
+        <span id="resultCount" role="status"></span>
+        <span>
+          <button id="reset" class="ghost">Clear filters</button>
+          <button id="surprise" class="primary">✨ Surprise me!</button>
+        </span>
+      </div>
+      <div id="cards" class="grid"></div>
+    </section>
+
+    <section id="supplies" hidden>
+      <p>Tick everything you have at home. Activities will show what you're missing.</p>
+      <p>
+        <button id="basics" class="primary">Add common basics</button>
+        <button id="clearSupplies" class="ghost">Untick all</button>
+      </p>
+      <div id="supplyGroups"></div>
+    </section>
+
+    <section id="plan" hidden>
+      <div id="planList"></div>
+    </section>
+
+    <section id="tools" hidden>
+      <div class="grid">
+        <div class="panel">
+          <h2>💡 Idea Generator</h2>
+          <div id="promptButtons" class="chips"></div>
+          <p id="promptOut" class="big" aria-live="polite">Pick a category!</p>
+        </div>
+        <div class="panel">
+          <h2>⏱️ Timer</h2>
+          <p id="timerOut" class="big" aria-live="polite">1:00</p>
+          <div class="chips">
+            <button data-sec="30">30s</button><button data-sec="60">1 min</button><button data-sec="180">3 min</button><button data-sec="600">10 min</button>
+          </div>
+          <button id="timerGo" class="primary">Start</button>
+        </div>
+        <div class="panel">
+          <h2>🎲 Dice</h2>
+          <p id="diceOut" class="big" aria-live="polite">⚀</p>
+          <label>How many <select id="diceN"><option>1</option><option>2</option><option>3</option></select></label>
+          <button id="roll" class="primary">Roll</button>
+        </div>
+        <div class="panel">
+          <h2>🏆 Scoreboard</h2>
+          <form id="playerForm"><input id="playerName" placeholder="Player or team" maxlength="24" aria-label="Player or team name"> <button class="primary">Add</button></form>
+          <ul id="scores"></ul>
+          <button id="resetScores" class="ghost">Reset scores</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>
+
+  <footer>Grown-ups: check each activity's safety notes and supervise where needed. Your favorites and lists are saved only in this browser.</footer>
+
+  <script src="data.js?v=1"></script>
+  <script src="more-crafts-games.js?v=1"></script>
+  <script src="more-science-build.js?v=1"></script>
+  <script src="more-kitchen-active-brain.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
